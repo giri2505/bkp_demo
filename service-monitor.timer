@@ -1,0 +1,13 @@
+# /etc/systemd/system/service-monitor.timer
+
+[Unit]
+Description=Run service monitor every 5 minutes
+Requires=service-monitor.service
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

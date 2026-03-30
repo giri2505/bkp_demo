@@ -1,0 +1,16 @@
+# /etc/systemd/system/service-monitor.service
+
+[Unit]
+Description=Service Monitor — auto-restart failed services
+After=network.target
+
+[Service]
+Type=oneshot
+User=root
+EnvironmentFile=/etc/service-monitor/config.env
+ExecStart=/usr/bin/python3 /opt/service-monitor/monitor.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
